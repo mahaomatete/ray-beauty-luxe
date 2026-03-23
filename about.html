@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY BEAUTY LUXE - About</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+                --primary-color: #FFB6C1;      /* Light Pink */
+    --primary-dark: #FF9FAB;        /* Slightly darker pink */
+    --secondary-color: #D4A5A5;     /* Dusty Rose */
+    --accent-color: #FFE4E1;        /* Misty Rose */
+    --text-dark: #4A2A2A;           /* Warm Dark Brown */
+    --text-light: #8B6B6B;          /* Warm Light Brown */
+    --bg-light: #FFF5F5;            /* Very Light Pink Background */
+    --shadow: 0 5px 20px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease
+        }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); }
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); box-shadow: var(--shadow); z-index: 1000; padding: 15px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { font-size: 28px; letter-spacing: 2px; color: var(--primary-color); margin-bottom: -8px; }
+        .logo p { font-size: 10px; letter-spacing: 2px; color: var(--secondary-color); font-weight: 500; }
+         
+         .logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* If you want a different size for mobile */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 40px;
+    }
+}
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--primary-color); }
+        .nav-links li { position: relative; }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .btn-primary { display: inline-block; padding: 12px 32px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; font-weight: 600; border-radius: 30px; transition: var(--transition); border: 2px solid var(--primary-color); cursor: pointer; }
+        .btn-primary:hover { background: transparent; color: var(--primary-color); }
+        .page-header { background: linear-gradient(135deg, var(--secondary-color), #4a2a1a); color: white; padding: 120px 0 60px; text-align: center; }
+        .page-header h1 { font-size: 48px; margin-bottom: 15px; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-subtitle { color: var(--primary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
+        .section-header h2 { font-size: 42px; margin: 10px 0 15px; color: var(--secondary-color); }
+        .founder-story { padding: 80px 0; background: white; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .story-content h2 { font-size: 42px; margin-bottom: 20px; color: var(--secondary-color); }
+        .story-intro { font-size: 18px; font-weight: 500; margin-bottom: 20px; color: var(--primary-color); }
+        .story-text p { color: var(--text-light); margin-bottom: 15px; line-height: 1.8; }
+        .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .mission, .vision { padding: 20px; background: var(--bg-light); border-radius: 15px; text-align: center; }
+        .mission i, .vision i { font-size: 36px; color: var(--primary-color); margin-bottom: 15px; }
+        .story-image .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .story-image i {
+            font-size: 120px;
+            color: white;
+        }
+        .brand-values { padding: 80px 0; background: var(--bg-light); }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .value-card { text-align: center; padding: 40px 30px; background: white; border-radius: 15px; transition: var(--transition); }
+        .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .value-card i { font-size: 48px; color: var(--primary-color); margin-bottom: 20px; }
+        .value-card h3 { font-size: 22px; margin-bottom: 15px; color: var(--secondary-color); }
+        .team { padding: 80px 0; background: white; }
+        .team-member { text-align: center; max-width: 400px; margin: 0 auto; background: var(--bg-light); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); }
+        .member-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            overflow: hidden;
+        }
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .member-image i {
+            font-size: 80px;
+            color: white;
+        }
+        .team-member h3 { font-size: 28px; margin-bottom: 5px; color: var(--secondary-color); }
+        .member-title { color: var(--primary-color); font-weight: 500; margin-bottom: 15px; }
+        .footer { background: var(--secondary-color); color: white; padding: 60px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo h3 { font-size: 24px; color: white; margin-bottom: -5px; }
+        .footer-section h4 { margin-bottom: 20px; font-size: 18px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 10px; }
+        .footer-section a { color: white; text-decoration: none; transition: var(--transition); }
+        .footer-section a:hover { color: var(--primary-color); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .social-links a:hover { background: var(--primary-color); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        @media (max-width: 992px) { .story-grid { grid-template-columns: 1fr; } .section-header h2 { font-size: 36px; } }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .page-header h1 { font-size: 36px; }
+            .section-header h2 { font-size: 28px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+    <a href="index.html" class="logo-link">
+        <!-- OPTION 1: Use an image logo (recommended) -->
+        <img src="LOGO.jpeg" alt="RAY BEAUTY LUXE Logo" class="logo-img">
+        
+        <!-- OPTION 2: Use text logo (fallback - uncomment if no image) -->
+        <!-- <h1>RAY</h1>
+        <p>BEAUTY LUXE</p> -->
+    </a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="business.html">Business Model</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container"><h1>Our Story</h1><p>The journey of Ray Beauty Luxe</p></div>
+    </section>
+
+    <section class="founder-story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <span class="section-subtitle">Meet the Founder</span>
+                    <h2>Relebohile Ramokotjo</h2>
+                    <p class="story-intro">A 24-year-old Public Relations graduate turned entrepreneur with a passion for beauty and wellness.</p>
+                    <div class="story-text">
+                        <p>Ray Beauty Luxe was born from a desire to create opportunities rather than wait for them. In 2024, while still a student, Relebohile founded Ray Nail Studio, starting with just her skills, passion, and a dream to build something meaningful.</p>
+                        <p>What began as a small nail service quickly grew as clients fell in love with the quality and care put into every detail. Recognizing the potential to expand, Relebohile rebranded to Ray Beauty Luxe - a name that reflects a broader vision of comprehensive beauty and wellness.</p>
+                        <p>Today, Ray Beauty Luxe offers premium nail services, lash applications, and has recently launched the Arthur Ford fragrance collection. Each service is delivered with the same dedication to excellence that started it all.</p>
+                    </div>
+                    <div class="mission-vision">
+                        <div class="mission"><i class="fas fa-star"></i><h3>Our Mission</h3><p>To make luxury beauty accessible and empowering for every woman in Lesotho and beyond.</p></div>
+                        <div class="vision"><i class="fas fa-chart-line"></i><h3>Our Vision</h3><p>To become Lesotho's premier beauty destination, recognized for excellence, innovation, and authentic care.</p></div>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="image-placeholder">
+                        <!-- OPTION 1: Use an emoji/icon (current) -->
+                        
+                        
+                        <!-- OPTION 2: Use an image from a URL (uncomment and use this instead) -->
+                        <!-- <img src="https://via.placeholder.com/500x500/2C1810/D4AF37?text=Relebohile" alt="Relebohile Ramokotjo - Founder"> -->
+                        
+                        <!-- OPTION 3: Use a local image (save image in same folder as about.html) -->
+                         <img src="Ray2.jpeg" alt="Relebohile Ramokotjo - Founder">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand-values">
+        <div class="container">
+            <div class="section-header"><span class="section-subtitle">What We Stand For</span><h2>Our Core Values</h2></div>
+            <div class="values-grid">
+                <div class="value-card"><i class="fas fa-gem"></i><h3>Excellence</h3><p>We never compromise on quality. Every service is delivered with precision and care.</p></div>
+                <div class="value-card"><i class="fas fa-heart"></i><h3>Authenticity</h3><p>We stay true to our roots and build genuine relationships with our clients.</p></div>
+                <div class="value-card"><i class="fas fa-lightbulb"></i><h3>Innovation</h3><p>We continuously learn, grow, and bring fresh ideas to the beauty industry.</p></div>
+                <div class="value-card"><i class="fas fa-users"></i><h3>Community</h3><p>We believe in empowering our clients and supporting local beauty enthusiasts.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team">
+        <div class="container">
+            <div class="section-header"><span class="section-subtitle">Behind The Brand</span><h2>Meet Your Beauty Specialist</h2></div>
+            <div class="team-member">
+                <div class="member-image">
+                    <!-- OPTION 1: Use an emoji/icon (current) -->
+                    <!-- <i class="fas fa-crown"></i> -->
+                    
+                    <!-- OPTION 2: Use an image from a URL (uncomment and use this instead) -->
+                    <!-- <img src="https://via.placeholder.com/200x200/D4AF37/2C1810?text=Relebohile" alt="Relebohile Ramokotjo"> -->
+                    
+                    <!-- OPTION 3: Use a local image (save image in same folder as about.html) -->
+                     <img src="RAY1.jpeg" alt="Relebohile Ramokotjo">
+                </div>
+                <h3>Relebohile Ramokotjo</h3>
+                <p class="member-title">Founder & Beauty Specialist</p>
+                <p>PR Graduate, passionate entrepreneur, and beauty enthusiast dedicated to helping every client feel their most beautiful.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><div class="footer-logo"><h3>RAY</h3><p>BEAUTY LUXE</p></div><p>"Where Elegance Becomes a Statement"</p></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="business.html">Business Model</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+                <div class="footer-section"><h4>Connect With Us</h4><div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+                <div class="footer-section"><h4>Contact Info</h4><p><i class="fas fa-phone"></i> +266 6341 2264</p><p><i class="fas fa-envelope"></i> raybeautyluxe@gmail.com</p><p><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 RAY BEAUTY LUXE. All rights reserved. | Designed with <i class="fas fa-heart"></i> for elegance</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>

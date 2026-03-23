@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY BEAUTY LUXE - Contact</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+                --primary-color: #FFB6C1;      /* Light Pink */
+    --primary-dark: #FF9FAB;        /* Slightly darker pink */
+    --secondary-color: #D4A5A5;     /* Dusty Rose */
+    --accent-color: #FFE4E1;        /* Misty Rose */
+    --text-dark: #4A2A2A;           /* Warm Dark Brown */
+    --text-light: #8B6B6B;          /* Warm Light Brown */
+    --bg-light: #FFF5F5;            /* Very Light Pink Background */
+    --shadow: 0 5px 20px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease
+        }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: var(--bg-light); }
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); box-shadow: var(--shadow); z-index: 1000; padding: 15px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h1 { font-size: 28px; letter-spacing: 2px; color: var(--primary-color); margin-bottom: -8px; }
+        .logo p { font-size: 10px; letter-spacing: 2px; color: var(--secondary-color); font-weight: 500; }
+        .logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* If you want a different size for mobile */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 40px;
+    }
+}
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .hamburger { display: none; font-size: 24px; cursor: pointer; }
+        .btn-primary { display: inline-block; padding: 12px 32px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; font-weight: 600; border-radius: 30px; transition: var(--transition); border: 2px solid var(--primary-color); cursor: pointer; }
+        .btn-primary:hover { background: transparent; color: var(--primary-color); }
+        .btn-small { display: inline-block; padding: 8px 20px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; font-weight: 500; border-radius: 20px; transition: var(--transition); font-size: 14px; }
+        .page-header { background: linear-gradient(135deg, var(--secondary-color), #4a2a1a); color: white; padding: 120px 0 60px; text-align: center; }
+        .page-header h1 { font-size: 48px; margin-bottom: 15px; }
+        .contact-info-section { padding: 80px 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .contact-card { text-align: center; padding: 30px; background: white; border-radius: 15px; box-shadow: var(--shadow); }
+        .contact-card i { font-size: 48px; color: var(--primary-color); margin-bottom: 15px; }
+        .contact-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--secondary-color); }
+        .contact-form { background: white; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); }
+        .contact-form h2 { font-size: 28px; margin-bottom: 10px; color: var(--secondary-color); }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Poppins', sans-serif; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); }
+        .investor-section { padding: 80px 0; background: var(--bg-light); }
+        .investor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .investor-card { text-align: center; padding: 40px 30px; background: white; border-radius: 15px; box-shadow: var(--shadow); }
+        .investor-card i { font-size: 48px; color: var(--primary-color); margin-bottom: 20px; }
+        .social-connect { padding: 80px 0; }
+        .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .social-platform { text-align: center; padding: 40px 30px; background: white; border-radius: 15px; text-decoration: none; display: block; transition: var(--transition); }
+        .social-platform:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .social-platform i { font-size: 48px; margin-bottom: 15px; display: inline-block; }
+        .social-platform span { display: block; font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--text-dark); }
+        .instagram i { color: #E4405F; }
+        .tiktok i { color: #000000; }
+        .facebook i { color: #1877F2; }
+        .whatsapp i { color: #25D366; }
+        .faq-section { padding: 80px 0; background: var(--bg-light); }
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .faq-item { background: white; padding: 25px; border-radius: 15px; box-shadow: var(--shadow); }
+        .faq-item h3 { font-size: 18px; margin-bottom: 10px; color: var(--secondary-color); }
+        .footer { background: var(--secondary-color); color: white; padding: 60px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-logo h3 { font-size: 24px; color: white; margin-bottom: -5px; }
+        .footer-section h4 { margin-bottom: 20px; font-size: 18px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 10px; }
+        .footer-section a { color: white; text-decoration: none; transition: var(--transition); }
+        .footer-section a:hover { color: var(--primary-color); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .social-links a:hover { background: var(--primary-color); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        @media (max-width: 992px) { .contact-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .page-header h1 { font-size: 36px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+    <a href="index.html" class="logo-link">
+        
+        <img src="LOGO.jpeg" alt="RAY BEAUTY LUXE Logo" class="logo-img">
+        
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="business.html">Business Model</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="page-header"><div class="container"><h1>Get In Touch</h1><p>We'd love to hear from you</p></div></section>
+
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-details">
+                    <div class="contact-card"><i class="fab fa-whatsapp"></i><h3>WhatsApp Business</h3><p>+266 6341 2264</p><a href="#" class="btn-small">Message Us</a></div>
+                    <div class="contact-card"><i class="fas fa-phone"></i><h3>Call Us</h3><p>+266 6341 2264</p><p>Mon-Fri: 9am-5pm</p></div>
+                    <div class="contact-card"><i class="fas fa-envelope"></i><h3>Email</h3><p>raybeautyluxe@gmail.com</p><a href="#" class="btn-small">Send Email</a></div>
+                    <div class="contact-card"><i class="fas fa-map-marker-alt"></i><h3>Location</h3><p>Maseru, Lesotho</p><p>By appointment only</p></div>
+                </div>
+                <div class="contact-form">
+                    <h2>Book an Appointment</h2>
+                    <p>Fill out the form below and we'll get back to you within 24 hours</p>
+                    <form action="#">
+                        <div class="form-group"><input type="text" placeholder="Your Name *" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email Address *" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Phone Number *" required></div>
+                        <div class="form-group"><select required><option value="">Select Service *</option><option value="nails">Nail Services</option><option value="lashes">Lash Services</option><option value="fragrances">Arthur Ford Fragrances</option></select></div>
+                        <div class="form-group"><input type="date" placeholder="Preferred Date"></div>
+                        <div class="form-group"><textarea rows="5" placeholder="Your Message"></textarea></div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="investor-section">
+        <div class="container">
+            <div class="section-header"><span class="section-subtitle">Opportunities</span><h2>Investor & Partner Information</h2></div>
+            <div class="investor-grid">
+                <div class="investor-card"><i class="fas fa-chart-line"></i><h3>Growth Opportunity</h3><p>Ray Beauty Luxe is positioned for expansion in the growing Lesotho beauty market.</p></div>
+                <div class="investor-card"><i class="fas fa-handshake"></i><h3>Partnership Opportunities</h3><p>Open to collaborations with beauty suppliers and complementary businesses.</p></div>
+                <div class="investor-card"><i class="fas fa-store"></i><h3>Studio Expansion</h3><p>Investment opportunities for establishing a physical beauty studio space.</p></div>
+                <div class="investor-card"><i class="fas fa-boxes"></i><h3>Product Distribution</h3><p>Looking for retail partners to distribute Arthur Ford fragrance collection.</p></div>
+            </div>
+            <div style="text-align: center;"><a href="#" class="btn-primary">Inquire About Investment</a></div>
+        </div>
+    </section>
+
+    <section class="social-connect">
+        <div class="container">
+            <div class="section-header"><span class="section-subtitle">Follow Us</span><h2>Connect on Social Media</h2></div>
+            <div class="social-grid">
+                <a href="#" class="social-platform instagram"><i class="fab fa-instagram"></i><span>@raybeautyluxe</span><p>Follow for daily inspiration</p></a>
+                <a href="#" class="social-platform tiktok"><i class="fab fa-tiktok"></i><span>@raybeautyluxe</span><p>Watch transformations & tutorials</p></a>
+                <a href="#" class="social-platform facebook"><i class="fab fa-facebook"></i><span>Ray Beauty Luxe</span><p>Like our page for updates</p></a>
+                <a href="#" class="social-platform whatsapp"><i class="fab fa-whatsapp"></i><span>+266 6341 2264</span><p>Book your appointment</p></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header"><span class="section-subtitle">FAQ</span><h2>Frequently Asked Questions</h2></div>
+            <div class="faq-grid">
+                <div class="faq-item"><h3>How do I book an appointment?</h3><p>Message us on WhatsApp or fill out the contact form. We'll confirm availability and schedule your appointment.</p></div>
+                <div class="faq-item"><h3>What payment methods do you accept?</h3><p>We accept cash, bank transfers, and mobile money payments.</p></div>
+                <div class="faq-item"><h3>How long do lash extensions last?</h3><p>With proper care, lash extensions can last 2-3 weeks. Refills recommended every 2-3 weeks.</p></div>
+                <div class="faq-item"><h3>What is your cancellation policy?</h3><p>Please provide at least 24 hours notice for cancellations or rescheduling.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><div class="footer-logo"><h3>RAY</h3><p>BEAUTY LUXE</p></div><p>"Where Elegance Becomes a Statement"</p></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="business.html">Business Model</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+                <div class="footer-section"><h4>Connect With Us</h4><div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+                <div class="footer-section"><h4>Contact Info</h4><p><i class="fas fa-phone"></i> +266 6341 2264</p><p><i class="fas fa-envelope"></i> raybeautyluxe@gmail.com</p><p><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 RAY BEAUTY LUXE. All rights reserved. | Designed with <i class="fas fa-heart"></i> for elegance</p></div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if(hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>

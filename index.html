@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY BEAUTY LUXE - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+                --primary-color: #FFB6C1;      /* Light Pink */
+    --primary-dark: #FF9FAB;        /* Slightly darker pink */
+    --secondary-color: #D4A5A5;     /* Dusty Rose */
+    --accent-color: #FFE4E1;        /* Misty Rose */
+    --text-dark: #4A2A2A;           /* Warm Dark Brown */
+    --text-light: #8B6B6B;          /* Warm Light Brown */
+    --bg-light: #FFF5F5;            /* Very Light Pink Background */
+    --shadow: 0 5px 20px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            margin-bottom: -8px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+
+        .logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* If you want a different size for mobile */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 40px;
+    }
+}
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 12px 32px;
+            background: transparent;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-tag {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin: 20px 0 10px;
+            color: var(--secondary-color);
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 24px;
+            color: var(--primary-color);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-placeholder {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-placeholder i {
+            font-size: 120px;
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin: 10px 0 15px;
+            color: var(--secondary-color);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .featured-services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .service-icon i {
+            font-size: 36px;
+            color: black
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .why-choose {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefits-list i {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .why-choose-image .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .why-choose-image i {
+            font-size: 100px;
+            color: white;
+        }
+
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-card i {
+            color: var(--primary-color);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary-color), #4a2a1a);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h3 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: -5px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 44px; }
+            .section-header h2 { font-size: 36px; }
+            .why-choose-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                box-shadow: var(--shadow);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 36px; }
+            .tagline { font-size: 20px; }
+            .section-header h2 { font-size: 28px; }
+            .hero-image-placeholder { width: 300px; height: 300px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+           <div class="logo">
+    <a href="index.html" class="logo-link">
+        <!-- OPTION 1: Use an image logo (recommended) -->
+        <img src="LOGO.jpeg" alt="RAY BEAUTY LUXE Logo" class="logo-img">
+        
+        <!-- OPTION 2: Use text logo (fallback - uncomment if no image) -->
+        <!-- <h1>RAY</h1>
+        <p>BEAUTY LUXE</p> -->
+    </a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="business.html">Business Model</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Welcome to</span>
+            <h1>RAY BEAUTY LUXE</h1>
+            <p class="tagline">"Where Elegance Becomes a Statement"</p>
+            <p class="hero-description">Experience the pinnacle of beauty and wellness in Lesotho. From exquisite nail art to luxurious fragrances, we bring elegance to every detail.</p>
+            <div class="hero-buttons">
+                <a href="services.html" class="btn-primary">Explore Services</a>
+                <a href="contact.html" class="btn-secondary">Book Appointment</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src = "COVER.jpeg" alt="Ray Beauty Luxe" class="hero-image-placeholder">
+    </section>
+
+    <section class="featured-services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What We Offer</span>
+                <h2>Our Signature Services</h2>
+                <p>Discover our range of premium beauty services designed to make you feel extraordinary</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Nail Artistry</h3>
+                    <p>Expert nail care and stunning designs from classic French tips to intricate 3D art. Using only high-quality, long-lasting products.</p>
+                    <a href="services.html" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Lash Extensions</h3>
+                    <p>Beautiful cluster lash applications that enhance your natural beauty. Customized to suit your eye shape and desired look.</p>
+                    <a href="services.html" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-perfume"></i></div>
+                    <h3>Luxury Fragrances</h3>
+                    <p>Introducing Arthur Ford - our signature fragrance collection. Sophisticated scents that leave a lasting impression.</p>
+                    <a href="services.html" class="service-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose">
+        <div class="container">
+            <div class="why-choose-grid">
+                <div class="why-choose-content">
+                    <span class="section-subtitle">Why Choose Us</span>
+                    <h2>Experience the Ray Beauty Difference</h2>
+                    <p>At Ray Beauty Luxe, we believe beauty is personal. Every client receives individualized attention and care.</p>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Professional certified beauty specialist</li>
+                        <li><i class="fas fa-check-circle"></i> Premium quality products only</li>
+                        <li><i class="fas fa-check-circle"></i> Hygienic and sanitized environment</li>
+                        <li><i class="fas fa-check-circle"></i> Personalized service tailored to you</li>
+                        <li><i class="fas fa-check-circle"></i> Convenient online booking</li>
+                    </ul>
+                    <a href="about.html" class="btn-primary">Our Story →</a>
+                </div>
+                <div class="why-choose-image">
+                    <img src = "LOGO 2.jpeg" alt="Why Choose Ray Beauty Luxe" class="image-placeholder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Client Love</span>
+                <h2>What Our Clients Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Absolutely love my nails! The attention to detail is incredible. Ray Beauty Luxe is my go-to for all my beauty needs."</p>
+                    <h4>- Mpho L.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The Arthur Ford perfume is divine! Long-lasting and sophisticated. Can't wait to try the lash extensions next."</p>
+                    <h4>- Thabo M.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Professional, friendly, and talented! Relebohile made me feel so comfortable and my lashes look amazing."</p>
+                    <h4>- Ntsatsi K.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Elevate Your Beauty?</h2>
+                <p>Book your appointment today and experience the Ray Beauty Luxe difference</p>
+                <a href="contact.html" class="btn-primary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo"><h3>RAY</h3><p>BEAUTY LUXE</p></div>
+                    <p>"Where Elegance Becomes a Statement"</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="business.html">Business Model</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +266 6341 2264</p>
+                    <p><i class="fas fa-envelope"></i> raybeautyluxe@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Maseru, Lesotho</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RAY BEAUTY LUXE. All rights reserved. | Designed with <i class="fas fa-heart"></i> for elegance</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if(hamburger) {
+            hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+    </script>
+</body>
+</html>
